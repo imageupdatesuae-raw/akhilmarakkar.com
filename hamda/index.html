@@ -22,16 +22,18 @@
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
   canvas, main { transition: opacity 1.2s ease; }
   main {
-    position: fixed; inset: 0; padding: 24vh 20px 24px; text-align: center;
+    position: fixed; inset: 0; padding: 20vh 20px 24px; text-align: center;
     display: flex; flex-direction: column; align-items: center;
   }
   h1 { font-weight: 400; font-style: italic; font-size: clamp(30px, 8.6vw, 54px); line-height: 1.25; max-width: 12em; text-wrap: balance; }
-  h1, .stars, #say { animation: rise 2s ease .5s both; }
-  .stars { animation-delay: 1.8s; }
-  #say { animation-delay: 2.6s; }
+  #ask { margin-top: 34px; font-size: clamp(19px, 5.4vw, 26px); line-height: 1.4; color: #ffd58a; text-wrap: balance; }
+  h1, #ask, .stars, #say { animation: rise 2s ease .5s both; }
+  #ask { animation-delay: 1.8s; }
+  .stars { animation-delay: 2.6s; }
+  #say { animation-delay: 3.2s; }
   @keyframes rise { from { opacity: 0; } }
 
-  .stars { position: relative; display: flex; gap: clamp(14px, 5vw, 34px); margin-top: 52px; height: 64px; }
+  .stars { position: relative; display: flex; gap: clamp(14px, 5vw, 34px); margin-top: 26px; height: 64px; }
   .stars > div { display: flex; }
   .stars i {
     position: relative; width: clamp(26px, 8vw, 40px); height: 64px;
@@ -61,11 +63,11 @@
     background: none; color: transparent; caret-color: transparent; font-size: 16px; cursor: pointer;
     opacity: .01;
   }
-  #say { margin-top: 30px; min-height: 3em; font-size: clamp(16px, 4.4vw, 20px); line-height: 1.5; color: #b9c1da; white-space: pre-line; }
+  #say { margin-top: 20px; min-height: 3em; font-size: clamp(16px, 4.4vw, 20px); line-height: 1.5; color: #b9c1da; white-space: pre-line; }
   .gone canvas, .gone main { opacity: 0; }
-  @media (max-height: 520px) { main { padding-top: 8vh; } .stars { margin-top: 20px; } #say { margin-top: 12px; } }
+  @media (max-height: 520px) { main { padding-top: 8vh; } #ask { margin-top: 12px; } .stars { margin-top: 8px; } #say { margin-top: 12px; } }
   @media (prefers-reduced-motion: reduce) {
-    h1, .stars, #say, .stars i, .stars i.next::after { animation: none !important; }
+    h1, #ask, .stars, #say, .stars i, .stars i.next::after { animation: none !important; }
     .stars i.next::after { transform: translate(-50%, -50%); }
   }
 </style>
@@ -75,19 +77,20 @@
 <canvas id="c" aria-hidden="true"></canvas>
 <main>
   <h1>This sky opens for only one person.</h1>
+  <p id="ask">When did we first see each other?</p>
   <div class="stars" id="stars">
     <div><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div>
-    <input id="key" type="text" inputmode="numeric" autocomplete="off" aria-label="Date: day, month, year" aria-describedby="say">
+    <input id="key" type="text" inputmode="numeric" autocomplete="off" aria-label="Date: day, month, year" aria-describedby="ask say">
   </div>
-  <p id="say" aria-live="polite">If it's you, you'll know the date.</p>
+  <p id="say" aria-live="polite">Day, month, year.</p>
 </main>
 <script>
 (function () {
-  var ROUNDS = 1000000, FILE = "sky.bin?v=4a0c962d";
+  var ROUNDS = 1000000, FILE = "sky.bin?v=d79610fd";
   var $ = function (id) { return document.getElementById(id); };
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var key = $("key"), slots = [].slice.call(document.querySelectorAll(".stars i"));
-  var misses = 0, busy = false, done = false, box = null;
+  var busy = false, done = false, box = null;
 
   function load() {
     box = fetch(FILE).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); });
@@ -144,9 +147,8 @@
       document.open(); document.write(page); document.close();
       return;
     }
-    if (!failed) misses++;
     $("say").textContent = failed ? "The sky didn't load. Check your internet and try again."
-      : misses < 2 ? "Not that one. Try again." : "Think of the very first day.\nDay, month, year.";
+      : "Not that one. Try again.\nDay, month, year.";
     key.value = ""; draw();
     key.readOnly = false; busy = false;
   });
