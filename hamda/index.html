@@ -9,7 +9,8 @@
 <title>&#10022;</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rosarivo:ital@0;1&display=swap">
+<!-- media="print" keeps a slow font from holding up the page -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rosarivo:ital@0;1&display=swap" media="print" onload="this.media='all'">
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
@@ -86,7 +87,7 @@
 </main>
 <script>
 (function () {
-  var ROUNDS = 1000000, FILE = "sky.bin?v=d79610fd";
+  var ROUNDS = 1000000, FILE = "sky.bin?v=55fa1f33";
   var $ = function (id) { return document.getElementById(id); };
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var key = $("key"), slots = [].slice.call(document.querySelectorAll(".stars i"));
